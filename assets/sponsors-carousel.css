@@ -8,13 +8,15 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(230px, 100%);
+  width: clamp(0px, 100%, 320px);
   aspect-ratio: 1;
   margin: auto;
   border-radius: 50%;
   border: 4px solid #ccc;
   background: #fff;
 }
-.sponsor-ring img { position: relative; width: 75%; height: 62%; object-fit: contain; }
+.sponsor-ring img { position: relative; width: 80%; height: 59%; object-fit: contain; }
+/* Wide logos can use more of the circle without crowding its rim. */
+.sponsor-slide:nth-child(-n+2) .sponsor-ring img { width: 88%; height: 46%; }
 .sponsor-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
 .sponsor-controls button { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 1px solid #666; border-radius: 8px; background: #fff; color: #111; font: 24px/1 system-ui; cursor: pointer; }
