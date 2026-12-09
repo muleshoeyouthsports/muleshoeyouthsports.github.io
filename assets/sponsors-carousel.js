@@ -28,7 +28,7 @@ if (spotlight) {
     slides.forEach((slide, i) => { slide.hidden = i !== index; });
     window.clearTimeout(rotation);
     if (!reducedMotion.matches && !controls.contains(document.activeElement)) {
-      rotation = window.setTimeout(() => showSlide(index + 1), 12000);
+      rotation = window.setTimeout(() => showSlide(index + 1), 8000);
     }
   }
 
@@ -38,7 +38,7 @@ if (spotlight) {
   controls.addEventListener('focusout', (event) => {
     if (!controls.contains(event.relatedTarget)) {
       window.clearTimeout(rotation);
-      if (!reducedMotion.matches) rotation = window.setTimeout(() => showSlide(index + 1), 12000);
+      if (!reducedMotion.matches) rotation = window.setTimeout(() => showSlide(index + 1), 8000);
     }
   });
   reducedMotion.addEventListener('change', () => showSlide(index));
